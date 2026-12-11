@@ -248,7 +248,7 @@ def triage_images(raws, names, page: int = DEFAULT_PAGE,
     raws には REGION ヘッダ付きの生データを渡す(解析後に除去する)。
     返り値: {
       "page": page,
-      "images": [{"name", "size", "md5", "sha256", "entropy",
+      "images": [{"name", "size", "sha256", "entropy",
                    "region"|None, "pe"|None, "census"}, ...],
       "readable": [...] (2 イメージ以上),
       "ranking": [...] (2 イメージ以上),

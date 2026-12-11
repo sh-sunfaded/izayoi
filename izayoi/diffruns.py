@@ -85,7 +85,7 @@ def _merge(runs: list[dict], gap: int) -> list[dict]:
 
 
 def _page_hashes(data: bytes, page: int):
-    return [hashlib.md5(data[o:o + page]).digest()
+    return [hashlib.sha256(data[o:o + page]).digest()
             for o in range(0, len(data), page)]
 
 

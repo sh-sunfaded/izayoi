@@ -30,7 +30,6 @@ def fingerprint(data: bytes) -> dict:
     """イメージの指紋(サイズ・ハッシュ・全体エントロピー)。"""
     return {
         "size": len(data),
-        "md5": hashlib.md5(data).hexdigest(),
         "sha256": hashlib.sha256(data).hexdigest(),
         "entropy": round(shannon_entropy(data), 4),
     }

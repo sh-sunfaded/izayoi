@@ -138,11 +138,11 @@ def markdown_report(paths, page=DEFAULT_PAGE, merge_gap=16,
         lines.append("")
 
     lines += ["## イメージ", "",
-              "| 名前 | サイズ | md5 | 全体エントロピー |",
+              "| 名前 | サイズ | sha256 | 全体エントロピー |",
               "| --- | --- | --- | --- |"]
     for im in info["images"]:
         lines.append("| `%s` | %d | `%s` | %.3f |"
-                      % (im["name"], im["size"], im["md5"], im["entropy"]))
+                      % (im["name"], im["size"], im["sha256"], im["entropy"]))
     lines.append("")
 
     lines += ["## 高エントロピー領域 (>= %.2f)" % threshold, ""]
