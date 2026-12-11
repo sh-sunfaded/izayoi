@@ -106,8 +106,8 @@ def test_fingerprint():
     data = b"hello world"
     fp = fingerprint(data)
     import hashlib
-    check("test_fingerprint_md5",
-          fp["md5"] == hashlib.md5(data).hexdigest())
+    check("test_fingerprint_sha256",
+          fp["sha256"] == hashlib.sha256(data).hexdigest())
     check("test_fingerprint_size", fp["size"] == len(data))
 
 
@@ -670,8 +670,8 @@ def _pure_diff_runs(a, b):
 
 
 def _pure_classify_pages(images, page):
-    """純実装のページ分類(原本の md5 版)。"""
-    hashes = [[hashlib.md5(img[o:o + page]).digest()
+    """純実装のページ分類(原本の sha256 版)。"""
+    hashes = [[hashlib.sha256(img[o:o + page]).digest()
                for o in range(0, len(img), page)] for img in images]
     npages = min(len(h) for h in hashes)
     out = []

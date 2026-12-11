@@ -24,7 +24,11 @@ def _int(s: str) -> int:
 
 
 def _cmd_entropy(args) -> int:
-    data = load_image(args.image)
+    try:
+        data = load_image(args.image)
+    except OSError as e:
+        print("読み込み失敗: %s" % e, file=sys.stderr)
+        return 2
     ranges = high_entropy_ranges(data, args.threshold, args.page)
     if not ranges:
         print("高エントロピー領域なし (threshold=%.2f)" % args.threshold)
@@ -38,7 +42,11 @@ def _cmd_entropy(args) -> int:
 
 
 def _cmd_diff(args) -> int:
-    a, b = load_image(args.a), load_image(args.b)
+    try:
+        a, b = load_image(args.a), load_image(args.b)
+    except OSError as e:
+        print("読み込み失敗: %s" % e, file=sys.stderr)
+        return 2
     runs = diff_runs(a, b, merge_gap=args.merge_gap, min_length=args.min_length)
     if not runs:
         print("差分なし")
@@ -71,7 +79,11 @@ def _cmd_compare(args) -> int:
 
 def _cmd_pairs(args) -> int:
     names = [os.path.basename(p) for p in args.images]
-    images = [load_image(p) for p in args.images]
+    try:
+        images = [load_image(p) for p in args.images]
+    except OSError as e:
+        print("読み込み失敗: %s" % e, file=sys.stderr)
+        return 2
     cands = analyze_pairs(
         images, names, page=args.page, cipher_entropy=args.cipher_entropy,
         entropy_gap=args.entropy_gap, merge_gap=args.merge_gap)
@@ -97,8 +109,12 @@ def _cmd_pairs(args) -> int:
 
 
 def _cmd_triage(args) -> int:
-    info = triage(args.images, page=args.page,
-                  cipher_entropy=args.cipher_entropy)
+    try:
+        info = triage(args.images, page=args.page,
+                      cipher_entropy=args.cipher_entropy)
+    except (OSError, ValueError) as e:
+        print("トリアージ失敗: %s" % e, file=sys.stderr)
+        return 2
     if args.json:
         print(json.dumps(info, indent=2, ensure_ascii=False))
         return 0
